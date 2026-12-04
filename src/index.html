@@ -15,15 +15,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Kupanga">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <script>
-    // Thème choisi dans le compte, appliqué avant le premier rendu (pas de passage du clair au sombre)
-    try {
-      var t = localStorage.getItem('kp_theme');
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
-    // Proposition d’installation arrivée avant le démarrage d’Angular : gardée pour le bandeau « Installer »
-    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__kpInstallation = e; });
-  </script>
+  <script src="demarrage.js"></script>
 </head>
 <body>
   <app-root></app-root>

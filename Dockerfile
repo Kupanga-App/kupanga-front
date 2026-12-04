@@ -21,6 +21,7 @@ ARG APP_VERSION=dev
 LABEL org.opencontainers.image.source="https://github.com/Kupanga-App/kupanga-front" \
       org.opencontainers.image.version="${APP_VERSION}"
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY securite.conf /etc/nginx/kupanga-securite.conf
 COPY --from=build /app/dist/kupanga-front/browser /usr/share/nginx/html
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
