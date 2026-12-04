@@ -12,12 +12,13 @@ import { SheetComponent } from '../../shared/ui/sheet.component';
 import { AvatarComponent } from '../../shared/ui/avatar.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { LIENS_LEGAUX } from '../../core/legal/liens-legaux';
+import { VersionsComponent } from '../../shared/ui/versions.component';
 
 /** Compte : profil, téléphone (C6), thème, mot de passe, déconnexion (AUDIT.md §8.4). */
 @Component({
   selector: 'kp-compte',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, SheetComponent, AvatarComponent, IconComponent],
+  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, SheetComponent, AvatarComponent, IconComponent, VersionsComponent],
   templateUrl: './compte.component.html',
   styleUrl: './compte.component.scss',
 })

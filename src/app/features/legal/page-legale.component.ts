@@ -8,6 +8,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { DATE_MISE_A_JOUR_LEGALE, LIENS_LEGAUX } from '../../core/legal/liens-legaux';
 import { LogoComponent } from '../../shared/ui/logo.component';
 import { OngletPage, OngletsComponent } from '../../shared/ui/segmented.component';
+import { VersionsComponent } from '../../shared/ui/versions.component';
 
 /** Point de l'encadré « L'essentiel » en tête de page. */
 export interface PointEssentiel {
@@ -33,7 +34,7 @@ interface EntreeSommaire {
 @Component({
   selector: 'kp-page-legale',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, IconComponent, LogoComponent, OngletsComponent],
+  imports: [RouterLink, RouterLinkActive, IconComponent, LogoComponent, OngletsComponent, VersionsComponent],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './page-legale.component.scss',
@@ -117,6 +118,7 @@ interface EntreeSommaire {
           <a [routerLink]="liens.conditions" routerLinkActive="actif" ariaCurrentWhenActive="page">Conditions d'utilisation</a>
           <a [routerLink]="liens.confidentialite" routerLinkActive="actif" ariaCurrentWhenActive="page">Confidentialité</a>
         </nav>
+        <kp-versions />
       </footer>
     </div>
   `,

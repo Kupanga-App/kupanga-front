@@ -1,0 +1,3 @@
+# H2 : configuration copiée dans l'image Linux
+nginx.conf text eol=lf
+Dockerfile text eol=lf

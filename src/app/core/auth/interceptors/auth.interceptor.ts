@@ -14,6 +14,7 @@ const ROUTES_PUBLIQUES = [
   '/auth/verifier-email', '/auth/renvoyer-verification',
   '/contrats/signer/', '/etats-des-lieux/signer/',
   '/juridictions', // J6 : configuration publique du formulaire de bien
+  '/version', // H2 : version de l'API (Compte, pages légales)
 ];
 
 let isRefreshing = false;

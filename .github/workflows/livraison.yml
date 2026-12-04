@@ -1,0 +1,112 @@
+# H2 : livraison du front (remplace l'ancien envoi FTP vers Hostinger). Une étiquette vX.Y.Z = une version = une mise en service.
+#   git tag v0.1.0 && git push origin v0.1.0
+# 1. tests et construction Angular → 2. image ghcr.io/kupanga-app/kupanga-front:vX.Y.Z → 3. mise en service sur le serveur,
+# après validation manuelle (« Approve » de l'environnement « production »). En cas d'échec au démarrage, le serveur
+# revient seul à la version précédente (deploy/deployer.sh du dépôt de l'API).
+name: Livraison front
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: livraison-front
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    name: Tests et construction
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx ng test --watch=false --browsers=ChromeHeadless
+      - run: npx ng build --configuration production
+
+  image:
+    name: Image ${{ github.ref_name }}
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ github.ref_name }}
+      IMAGE: ghcr.io/kupanga-app/kupanga-front
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Contrôle de l'étiquette
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$ ]] || { echo "Étiquette refusée : $VERSION"; exit 1; }
+          git fetch origin main --quiet
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "L'étiquette doit désigner un commit de main"; exit 1; }
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Une version publiée ne se remplace pas
+        run: |
+          if docker manifest inspect "$IMAGE:$VERSION" > /dev/null 2>&1; then
+            echo "$IMAGE:$VERSION existe déjà : créer une nouvelle étiquette"; exit 1
+          fi
+
+      - uses: docker/build-push-action@v6
+        id: construction
+        with:
+          context: .
+          push: true
+          build-args: APP_VERSION=${{ env.VERSION }}
+          tags: ${{ env.IMAGE }}:${{ env.VERSION }}
+          provenance: false
+
+      - name: Empreinte de l'image
+        env:
+          EMPREINTE: ${{ steps.construction.outputs.digest }}
+        run: echo "$IMAGE:$VERSION → $EMPREINTE" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  mise-en-service:
+    name: Mise en service ${{ github.ref_name }}
+    needs: image
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://kupanga-immo.com/compte
+    concurrency:
+      group: production-front
+      cancel-in-progress: false
+    env:
+      VERSION: ${{ github.ref_name }}
+    steps:
+      - name: Mise en service sur le serveur
+        env:
+          CLE: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOTES: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOTE: ${{ vars.DEPLOY_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/deploiement
+          chmod 600 ~/.ssh/deploiement
+          printf '%s\n' "$HOTES" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploiement -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+            "deploiement@$HOTE" "front $VERSION"
+
+      - name: Nettoyage
+        if: always()
+        run: rm -f ~/.ssh/deploiement

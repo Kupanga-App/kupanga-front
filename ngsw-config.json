@@ -31,13 +31,13 @@
     {
       "name": "donnees-hors-ligne",
       "urls": [
-        "https://kupanga-api.onrender.com/locataire/dashboard/*?c=*",
-        "https://kupanga-api.onrender.com/quittances/mes-quittances?c=*",
-        "https://kupanga-api.onrender.com/quittances/bien/*?c=*",
-        "https://kupanga-api.onrender.com/users/biens?c=*",
-        "https://kupanga-api.onrender.com/users/biens/*?c=*",
-        "https://kupanga-api.onrender.com/historique?*&c=*",
-        "https://kupanga-api.onrender.com/notifications?c=*"
+        "https://api.kupanga-immo.com/locataire/dashboard/*?c=*",
+        "https://api.kupanga-immo.com/quittances/mes-quittances?c=*",
+        "https://api.kupanga-immo.com/quittances/bien/*?c=*",
+        "https://api.kupanga-immo.com/users/biens?c=*",
+        "https://api.kupanga-immo.com/users/biens/*?c=*",
+        "https://api.kupanga-immo.com/historique?*&c=*",
+        "https://api.kupanga-immo.com/notifications?c=*"
       ],
       "cacheConfig": {
         "strategy": "freshness",

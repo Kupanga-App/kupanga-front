@@ -1,0 +1,61 @@
+# H2 : remettre en service une version DÉJÀ construite du front (aucune construction, aucun test).
+# Actions → « Revenir à une version du front » → Run workflow → saisir la version (ex. v0.1.2) → Approve.
+name: Revenir à une version du front
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version déjà publiée à remettre en service (ex. v0.1.2)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  mise-en-service:
+    name: Retour à ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://kupanga-immo.com/compte
+    concurrency:
+      group: production-front
+      cancel-in-progress: false
+    env:
+      VERSION: ${{ inputs.version }}
+      IMAGE: ghcr.io/kupanga-app/kupanga-front
+    steps:
+      - name: Contrôle de la version
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$ ]] || { echo "Version refusée : $VERSION"; exit 1; }
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: L'image existe
+        run: |
+          docker manifest inspect "$IMAGE:$VERSION" > /dev/null \
+            || { echo "$IMAGE:$VERSION n'existe pas"; exit 1; }
+
+      - name: Mise en service sur le serveur
+        env:
+          CLE: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOTES: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOTE: ${{ vars.DEPLOY_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/deploiement
+          chmod 600 ~/.ssh/deploiement
+          printf '%s\n' "$HOTES" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploiement -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+            "deploiement@$HOTE" "front $VERSION"
+
+      - name: Nettoyage
+        if: always()
+        run: rm -f ~/.ssh/deploiement

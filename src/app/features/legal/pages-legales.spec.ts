@@ -1,12 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ConfidentialiteComponent } from './confidentialite.component';
 import { ConditionsComponent } from './conditions.component';
 import { routes } from '../../app.routes';
 import { libelleACompleter } from './champ-editeur.component';
 
 describe('Pages légales', () => {
-  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
+  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] }));
 
   it('affiche la politique de confidentialité avec la mention Google « Limited Use »', () => {
     const fixture = TestBed.createComponent(ConfidentialiteComponent);

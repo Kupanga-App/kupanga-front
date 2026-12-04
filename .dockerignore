@@ -1,0 +1,12 @@
+.git
+.github
+.angular
+node_modules
+dist
+docs
+e2e
+test-out
+playwright-report
+test-results
+*.md
+.env*

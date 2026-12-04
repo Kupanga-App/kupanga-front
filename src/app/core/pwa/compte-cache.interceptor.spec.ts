@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
 import { AuthService } from '../auth/services/auth.service';
 import { compteCacheInterceptor, estDonneeHorsLigne } from './compte-cache.interceptor';
 
-const API_PROD = 'https://kupanga-api.onrender.com';
+const API_PROD = 'https://api.kupanga-immo.com';
 
 /** Motifs réellement produits par le générateur d'Angular (comme `ngsw.json`). */
 async function motifsDuCache(): Promise<RegExp[]> {
