@@ -9,7 +9,7 @@ export const LIENS_LEGAUX = {
 } as const;
 
 /** Date affichée en tête des deux pages : à changer à chaque modification du texte. */
-export const DATE_MISE_A_JOUR_LEGALE = '6 novembre 2026';
+export const DATE_MISE_A_JOUR_LEGALE = '5 décembre 2026';
 
 /**
  * Informations sur l'éditeur, reprises dans les deux pages : remplacer chaque valeur entre crochets.
@@ -18,8 +18,8 @@ export const DATE_MISE_A_JOUR_LEGALE = '6 novembre 2026';
 export const EDITEUR = {
   nom: '[NOM OU RAISON SOCIALE À COMPLÉTER]',
   adresse: '[ADRESSE À COMPLÉTER]',
-  contact: '[ADRESSE E-MAIL DE CONTACT À COMPLÉTER]',
-  hebergeur: '[À COMPLÉTER : nom et pays de l’hébergeur]',
+  contact: 'contact@kupanga-immo.com',
+  hebergeur: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France ; serveur situé à Francfort (Allemagne)',
   droitApplicable: '[DROIT APPLICABLE ET TRIBUNAUX COMPÉTENTS À FAIRE VALIDER]',
 } as const;
 

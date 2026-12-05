@@ -128,8 +128,11 @@ import { ChampEditeurComponent } from './champ-editeur.component';
             <strong>Nos prestataires techniques</strong>, qui agissent pour notre compte :
             <ul>
               <li>l'hébergeur du serveur et du stockage des fichiers (<kp-champ-editeur [valeur]="editeur.hebergeur" />) ;</li>
+              <li>Cloudflare (société américaine), par qui passent toutes les connexions au site pour le protéger et
+                l'accélérer : Cloudflare voit donc votre adresse IP et les adresses des pages consultées ;</li>
               <li>le service d'envoi des e-mails (Brevo, France) ;</li>
-              <li>le service de suivi des erreurs (Sentry), sans adresse IP ni identité de l'utilisateur ;</li>
+              <li>le service de suivi des erreurs (Sentry, données stockées dans l'Union européenne), sans adresse IP, sans
+                adresse e-mail ni lien de signature (masqués avant l'envoi) ;</li>
               <li>OpenStreetMap (cartes, recherche d'adresse, lieux à proximité) : votre navigateur charge les cartes depuis
                 leurs serveurs, qui voient donc votre adresse IP ; l'adresse d'un bien leur est envoyée pour la placer sur la carte ;</li>
               <li>Google, si vous choisissez de vous connecter avec Google.</li>
