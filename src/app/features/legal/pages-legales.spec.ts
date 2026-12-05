@@ -6,6 +6,7 @@ import { ConfidentialiteComponent } from './confidentialite.component';
 import { ConditionsComponent } from './conditions.component';
 import { routes } from '../../app.routes';
 import { libelleACompleter } from './champ-editeur.component';
+import { EDITEUR } from '../../core/legal/liens-legaux';
 
 describe('Pages légales', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] }));
@@ -29,10 +30,11 @@ describe('Pages légales', () => {
     expect(liens.some(h => h?.includes('github.com'))).toBeFalse();
   });
 
-  it('surligne les informations de l’éditeur encore à compléter', () => {
+  it('ne surligne plus rien : toutes les informations de l’éditeur sont remplies (H6)', () => {
+    expect(Object.values(EDITEUR).some(v => v.startsWith('['))).toBeFalse();
     const fixture = TestBed.createComponent(ConfidentialiteComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('mark.kp-legal__a-completer').length).toBeGreaterThan(0);
+    expect(fixture.nativeElement.querySelectorAll('mark.kp-legal__a-completer').length).toBe(0);
   });
 
   it('nomme ce qui reste à compléter dans les badges', () => {

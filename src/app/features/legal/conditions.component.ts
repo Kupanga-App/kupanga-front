@@ -46,9 +46,11 @@ import { ChampEditeurComponent } from './champ-editeur.component';
         <div class="kp-legal__note" role="note">
           <kp-icon name="circle-alert" [size]="20" [strokeWidth]="1.5" />
           <p>
-            Les modèles de documents sont fournis à titre d'aide. <strong>Les modèles pour la République démocratique
-            du Congo sont provisoires</strong> et n'ont pas encore été validés par un juriste : faites relire vos
-            documents si nécessaire.
+            Les modèles de documents sont fournis à titre d'aide. Les modèles pour la République démocratique du Congo
+            sont rédigés d'après les textes en vigueur (loi n° 15/025 du 31 décembre 2015 relative aux baux à usage
+            d'habitation, Acte uniforme OHADA pour les baux professionnels) et citent leurs articles. Ils ne remplacent
+            pas un conseil juridique : faites relire vos documents si votre situation le demande, et pensez à
+            l'enregistrement du bail prévu par la loi.
           </p>
         </div>
       </section>
@@ -112,7 +114,7 @@ export class ConditionsComponent {
   protected readonly essentiel: PointEssentiel[] = [
     { icone: 'banknote', texte: 'Aucun paiement ne transite par Kupanga.' },
     { icone: 'file-text', texte: 'Kupanga n’est pas partie au bail.' },
-    { icone: 'circle-alert', texte: 'Les modèles pour la RDC sont provisoires.', attention: true },
+    { icone: 'globe', texte: 'Les modèles pour la RDC suivent la loi n° 15/025 et le droit OHADA.' },
   ];
   protected readonly editeur = EDITEUR;
   protected readonly liens = LIENS_LEGAUX;
